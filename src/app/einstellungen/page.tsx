@@ -78,7 +78,7 @@ export default function SettingsPage() {
           ) : (
             <div className="space-y-2 text-sm">
               <p className="flex items-start gap-3"><HardDrive className="mt-0.5 size-4 shrink-0 text-warning" />Lokaler Modus: Daten werden nur in diesem Browser gespeichert (localStorage + IndexedDB). Nach dem Löschen der Browserdaten sind sie weg.</p>
-              <p className="pl-7 text-muted-foreground">Für dauerhafte Speicherung mit Login: Supabase-Projekt anlegen, die SQL-Dateien in <code className="rounded bg-muted px-1">supabase/migrations/</code> (0001–0004) der Reihe nach ausführen und URL + Anon Key in <code className="rounded bg-muted px-1">.env.local</code> eintragen (siehe README).</p>
+              <p className="pl-7 text-muted-foreground">Für dauerhafte Speicherung mit Login: Supabase-Projekt anlegen, die SQL-Dateien in <code className="rounded bg-muted px-1">supabase/migrations/</code> (0001–0005) der Reihe nach ausführen und URL + Anon Key in <code className="rounded bg-muted px-1">.env.local</code> eintragen (siehe README).</p>
             </div>
           )}
         </Card>

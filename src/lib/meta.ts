@@ -17,7 +17,7 @@ export const MODULE_STATUS: Record<ModuleStatus, string> = {
 }
 
 export const TASK_STATUS: Record<TaskStatus, string> = {
-  offen: "Offen", in_bearbeitung: "In Bearbeitung", wartet: "Wartet", erledigt: "Erledigt",
+  offen: "Offen", in_bearbeitung: "In Bearbeitung", erledigt: "Erledigt",
 }
 
 export const PRIORITY: Record<Priority, { label: string; className: string }> = {

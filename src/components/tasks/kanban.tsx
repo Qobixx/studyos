@@ -13,7 +13,6 @@ import { DueLabel } from "./task-list"
 const COLUMNS: { status: TaskStatus; dot: string }[] = [
   { status: "offen", dot: "bg-muted-foreground" },
   { status: "in_bearbeitung", dot: "bg-sky-400" },
-  { status: "wartet", dot: "bg-warning" },
   { status: "erledigt", dot: "bg-success" },
 ]
 

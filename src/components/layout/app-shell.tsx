@@ -20,6 +20,7 @@ import { SnippetForm } from "@/components/forms/snippet-form"
 import { SemesterForm } from "@/components/forms/semester-form"
 import { TimerHost } from "@/components/timer/timer"
 import { seedDemoData, upgradeDemoData } from "@/lib/demo"
+import { migrateRemovedStatus } from "@/lib/tasks"
 import { openDialog, useDialog } from "@/lib/ui"
 import { CommandPalette } from "./command-palette"
 import { LoginScreen } from "./login"
@@ -71,6 +72,7 @@ function useShortcuts() {
 function useFirstRunDemo(enabled: boolean) {
   useEffect(() => {
     if (!enabled || db.mode !== "local") return
+    void migrateRemovedStatus()
     if (localStorage.getItem("studyos:seeded")) { void upgradeDemoData(); return }
     localStorage.setItem("studyos:seeded", "1")
     db.list("modules").then((m) => (m.length ? undefined : seedDemoData()))

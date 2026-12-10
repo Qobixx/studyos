@@ -352,5 +352,5 @@ export const subtaskProgress = (task: Task, subtasks: Subtask[]) => {
   if (task.status === "erledigt") return 100
   const own = subtasks.filter((s) => s.task_id === task.id)
   if (own.length) return (own.filter((s) => s.done).length / own.length) * 100
-  return { offen: 0, in_bearbeitung: 50, wartet: 75, erledigt: 100 }[task.status]
+  return { offen: 0, in_bearbeitung: 50, erledigt: 100 }[task.status] ?? 50
 }

@@ -61,7 +61,7 @@ export async function seedDemoData() {
     ["prog", "JUnit-Tests für Bankkonto-Klasse", "programmieraufgabe", "mittel", "erledigt", -3, 90, true],
     ["mathe", "Übungsblatt 8: Eigenwerte", "uebung", "mittel", "offen", -1, 120, true],
     ["mathe", "Matrizenrechnung wiederholen", "pruefungsvorbereitung", "niedrig", "offen", 12, 60, false],
-    ["algo", "Implementierung Dijkstra-Algorithmus", "programmieraufgabe", "hoch", "wartet", 6, 180, true],
+    ["algo", "Implementierung Dijkstra-Algorithmus", "programmieraufgabe", "hoch", "in_bearbeitung", 6, 180, true],
     ["algo", "Zusammenfassung Sortierverfahren", "pruefungsvorbereitung", "mittel", "erledigt", -5, 60, false],
     ["web", "React-Projekt: Todo-App mit API", "projekt", "mittel", "in_bearbeitung", 14, 300, true],
     ["web", "Präsentation REST vs. GraphQL", "praesentation", "niedrig", "offen", 0, 90, false],

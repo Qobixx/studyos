@@ -42,9 +42,11 @@ export interface Lecture extends BaseRow {
   number: number
   title: string
   date: string | null
+  /** Web links (e.g. slides in Moodle), shown next to uploaded files. Missing on old local rows. */
+  links?: { title: string; url: string }[]
 }
 
-export type TaskStatus = "offen" | "in_bearbeitung" | "wartet" | "erledigt"
+export type TaskStatus = "offen" | "in_bearbeitung" | "erledigt"
 export type Priority = "niedrig" | "mittel" | "hoch" | "dringend"
 export type TaskCategory =
   | "uebung"
