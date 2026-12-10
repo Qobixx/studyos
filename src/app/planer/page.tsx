@@ -4,7 +4,7 @@ import Link from "next/link"
 import { useMemo, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import {
-  DndContext, KeyboardSensor, PointerSensor, pointerWithin, useDraggable, useSensor, useSensors, type DragEndEvent,
+  DndContext, KeyboardSensor, MouseSensor, TouchSensor, pointerWithin, useDraggable, useSensor, useSensors, type DragEndEvent,
 } from "@dnd-kit/core"
 import {
   ArrowRight, BookOpen, CalendarClock, CheckCircle2, ChevronLeft, ChevronRight, CircleDashed, Coffee, Layers, Lightbulb, Moon, Plus, Target,
@@ -40,7 +40,7 @@ function SuggestionCard({ s, onAdd }: { s: Suggestion; onAdd: () => void }) {
   return (
     <div ref={setNodeRef} style={transform ? { transform: `translate3d(${transform.x}px, ${transform.y}px, 0)` } : undefined}
       className={cn("group relative rounded-lg border bg-card p-2.5 text-[13px] shadow-sm", isDragging && "z-50 shadow-xl ring-1 ring-primary/40")}>
-      <div {...attributes} {...listeners} className="absolute inset-0 cursor-grab touch-none active:cursor-grabbing" aria-label={`${s.title} in den Tagesplan ziehen`} />
+      <div {...attributes} {...listeners} className="absolute inset-0 cursor-grab touch-manipulation active:cursor-grabbing" aria-label={`${s.title} in den Tagesplan ziehen`} />
       <div className="pointer-events-none relative flex items-start gap-2 pr-7">
         <s.icon className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
         <div className="min-w-0">
@@ -111,7 +111,7 @@ export default function PlannerPage() {
   }
   const add = (draft: Draft, start = nextFree(draft.duration_minutes)) => insertRow("plan_items", { ...draft, date, start_minute: Math.max(DAY_START, start) })
 
-  const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }), useSensor(KeyboardSensor))
+  const sensors = useSensors(useSensor(MouseSensor, { activationConstraint: { distance: 5 } }), useSensor(TouchSensor, { activationConstraint: { delay: 250, tolerance: 8 } }), useSensor(KeyboardSensor))
   const onDragEnd = ({ active, over, delta }: DragEndEvent) => {
     const id = String(active.id)
     if (id.startsWith("item:")) {
@@ -168,7 +168,7 @@ export default function PlannerPage() {
           <aside className="space-y-3">
             <div>
               <p className="mb-1 text-sm font-medium">Vorschläge</p>
-              <p className="text-xs text-muted-foreground">Regelbasiert aus Fristen, Priorität, Aufwand, Prüfungen und deinem Wissensstand. In den Plan ziehen oder mit + einfügen.</p>
+              <p className="text-xs text-muted-foreground">Regelbasiert aus Fristen, Priorität, Aufwand, Prüfungen und deinem Wissensstand. In den Plan ziehen (am Handy gedrückt halten) oder mit + einfügen. Tippe auf einen Block, um Zeit und Dauer einzustellen.</p>
             </div>
             <div className="space-y-2">
               {suggestions.map((s) => <SuggestionCard key={s.key} s={s} onAdd={() => void add(s.draft)} />)}

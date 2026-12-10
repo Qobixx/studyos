@@ -2,6 +2,8 @@
 
 import { useDraggable, useDroppable } from "@dnd-kit/core"
 import { Check, Coffee, Minus, Play, Plus, Trash2 } from "lucide-react"
+import { useState } from "react"
+import { PlanItemDialog } from "./plan-item-dialog"
 import { useNow } from "@/components/timer/timer"
 import { cn } from "@/lib/utils"
 import type { Occurrence } from "@/lib/events"
@@ -22,9 +24,10 @@ function Slot({ minute }: { minute: number }) {
   )
 }
 
-function Block({ item, module, onToggle, onResize, onDelete, onStart }: {
+function Block({ item, module, onToggle, onResize, onDelete, onStart, onEdit }: {
   item: PlanItem
   module?: Module
+  onEdit: () => void
   onToggle: () => void
   onResize: (delta: number) => void
   onDelete: () => void
@@ -39,7 +42,7 @@ function Block({ item, module, onToggle, onResize, onDelete, onStart }: {
       style={{ top: px(item.start_minute) + 2, height: h, transform: transform ? `translate3d(${transform.x}px, ${transform.y}px, 0)` : undefined, borderLeftColor: color, background: `${color}1f` }}
       className={cn("group absolute inset-x-1 overflow-hidden rounded-md border border-l-[3px] px-2 py-1 text-xs", isDragging && "z-30 shadow-xl ring-1 ring-primary/40", item.done && "opacity-55")}
     >
-      <div {...attributes} {...listeners} className="absolute inset-0 cursor-grab touch-none active:cursor-grabbing" aria-label={`${item.title} verschieben`} />
+      <div {...attributes} {...listeners} onClick={onEdit} className="absolute inset-0 cursor-grab touch-manipulation active:cursor-grabbing" aria-label={`${item.title} bearbeiten oder verschieben`} />
       <div className="pointer-events-none relative flex items-start gap-1.5">
         {item.kind === "pause" && <Coffee className="mt-px size-3 shrink-0" />}
         <div className="min-w-0 flex-1">
@@ -47,7 +50,7 @@ function Block({ item, module, onToggle, onResize, onDelete, onStart }: {
           {h > 34 && <p className="text-[11px] text-muted-foreground tabular-nums">{hhmm(item.start_minute)}–{hhmm(item.start_minute + item.duration_minutes)} · {item.duration_minutes} min</p>}
         </div>
       </div>
-      <div className="absolute top-0.5 right-0.5 flex gap-0.5 rounded-md bg-card/90 opacity-0 shadow-sm transition-opacity group-hover:opacity-100 focus-within:opacity-100">
+      <div className="absolute top-0.5 right-0.5 flex gap-0.5 rounded-md bg-card/90 opacity-0 shadow-sm transition-opacity group-hover:opacity-100 focus-within:opacity-100 pointer-coarse:hidden">
         {item.kind !== "pause" && !item.done && <button aria-label="Session starten" title="Im Study Mode starten" onClick={onStart} className="rounded p-1 hover:bg-muted"><Play className="size-3" /></button>}
         <button aria-label="Kürzer" onClick={() => onResize(-15)} className="rounded p-1 hover:bg-muted"><Minus className="size-3" /></button>
         <button aria-label="Länger" onClick={() => onResize(15)} className="rounded p-1 hover:bg-muted"><Plus className="size-3" /></button>
@@ -69,6 +72,8 @@ export function Timeline({ items, events, modules, isToday, ...handlers }: {
   onDelete: (i: PlanItem) => void
   onStart: (i: PlanItem) => void
 }) {
+  const [editing, setEditing] = useState<string | null>(null)
+  const editItem = items.find((i) => i.id === editing)
   const now = useNow(60_000, isToday)
   const d = new Date(now)
   const nowMin = d.getHours() * 60 + d.getMinutes()
@@ -91,7 +96,7 @@ export function Timeline({ items, events, modules, isToday, ...handlers }: {
           {slots.map((m) => <Slot key={m} minute={m} />)}
           {items.map((i) => (
             <Block key={i.id} item={i} module={modules.find((m) => m.id === i.module_id)}
-              onToggle={() => handlers.onToggle(i)} onResize={(dlt) => handlers.onResize(i, dlt)} onDelete={() => handlers.onDelete(i)} onStart={() => handlers.onStart(i)} />
+              onToggle={() => handlers.onToggle(i)} onResize={(dlt) => handlers.onResize(i, dlt)} onDelete={() => handlers.onDelete(i)} onStart={() => handlers.onStart(i)} onEdit={() => setEditing(i.id)} />
           ))}
         </div>
         <div className="relative border-l">
@@ -109,6 +114,8 @@ export function Timeline({ items, events, modules, isToday, ...handlers }: {
             ) : null
           })}
         </div>
+        {editItem && <PlanItemDialog item={editItem} onClose={() => setEditing(null)}
+          onToggle={() => handlers.onToggle(editItem)} onDelete={() => handlers.onDelete(editItem)} onStart={() => handlers.onStart(editItem)} />}
         {isToday && nowMin >= DAY_START && nowMin < DAY_END && (
           <div className="pointer-events-none absolute right-0 left-12 z-20 h-px bg-destructive" style={{ top: px(nowMin) }}>
             <span className="absolute -top-1 -left-1 size-2 rounded-full bg-destructive" />
