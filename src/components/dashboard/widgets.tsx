@@ -13,7 +13,8 @@ import type { Occurrence } from "@/lib/events"
 import type { Scored, StudySuggestion } from "@/lib/priority"
 import { openDialog } from "@/lib/ui"
 import { cn } from "@/lib/utils"
-import type { Exam, Module, Note, StudyDocument, StudySession, Subtask, Task } from "@/lib/types"
+import type { Exam, Module, Note, StudyDocument, StudySession, Subtask, Task, Lecture } from "@/lib/types"
+import { UnderstandingBar } from "@/components/understanding"
 
 export function StatCard({ label, value, hint, icon: Icon, tone, href, delay = 0 }: {
   label: string; value: string | number; hint?: string; icon: LucideIcon; tone?: "danger" | "warning"; href: string; delay?: number
@@ -158,7 +159,7 @@ export function UpcomingDeadlines({ items }: { items: Deadline[] }) {
   )
 }
 
-export function ModuleCards({ modules, tasks, exams }: { modules: Module[]; tasks: Task[]; exams: Exam[] }) {
+export function ModuleCards({ modules, tasks, exams, lectures }: { modules: Module[]; tasks: Task[]; exams: Exam[]; lectures: Lecture[] }) {
   if (!modules.length) {
     return (
       <Card title="Meine Module" icon={BookMarked}>
@@ -195,6 +196,7 @@ export function ModuleCards({ modules, tasks, exams }: { modules: Module[]; task
                   <Progress value={m.progress} color={m.color} />
                   <span className="text-xs tabular-nums text-muted-foreground">{m.progress}&nbsp;%</span>
                 </div>
+                <div className="mt-3"><UnderstandingBar lectures={lectures.filter((l) => l.module_id === m.id)} compact /></div>
                 <div className="mt-3 flex items-center justify-between gap-2 text-xs text-muted-foreground">
                   <span className="shrink-0">{open.length} offen</span>
                   <span className="truncate">{next ? `${next.title.length > 22 ? `${next.title.slice(0, 22)}…` : next.title} · ${relativeDay(next.date.slice(0, 10))}` : "keine Deadline"}</span>
