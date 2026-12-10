@@ -39,7 +39,7 @@ export function ModuleForm({ initial }: { initial?: Partial<Module> }) {
         />
       )}
     >
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <Field label="Modulname" className="col-span-2"><Input autoFocus required value={m.name} onChange={(e) => set({ name: e.target.value })} placeholder="z. B. Betriebssysteme" /></Field>
         <Field label="Modulnummer"><Input value={m.code} onChange={(e) => set({ code: e.target.value })} placeholder="INF-301" /></Field>
         <Field label="Dozent" className="col-span-2"><Input value={m.lecturer} onChange={(e) => set({ lecturer: e.target.value })} /></Field>

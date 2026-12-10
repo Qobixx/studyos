@@ -54,10 +54,10 @@ function Row({ doc, modules, onPreview }: { doc: StudyDocument; modules: Module[
           </button>
         </div>
       </td>
-      <td className="hidden pr-3 md:table-cell">{doc.module_id ? <ModuleTag module={modules.find((m) => m.id === doc.module_id)} /> : <Badge className="bg-warning/10 text-warning">Inbox</Badge>}</td>
-      <td className="hidden pr-3 text-xs text-muted-foreground lg:table-cell">{DOC_CATEGORY[doc.category]}</td>
-      <td className="hidden pr-3 text-xs text-muted-foreground tabular-nums sm:table-cell">{fmtSize(doc.size)}</td>
-      <td className="hidden pr-3 text-xs text-muted-foreground tabular-nums sm:table-cell">{new Date(doc.created_at).toLocaleDateString("de-DE")}</td>
+      <td className="hidden pr-3 @2xl:table-cell">{doc.module_id ? <ModuleTag module={modules.find((m) => m.id === doc.module_id)} /> : <Badge className="bg-warning/10 text-warning">Inbox</Badge>}</td>
+      <td className="hidden pr-3 text-xs text-muted-foreground @4xl:table-cell">{DOC_CATEGORY[doc.category]}</td>
+      <td className="hidden pr-3 text-xs text-muted-foreground tabular-nums @lg:table-cell">{fmtSize(doc.size)}</td>
+      <td className="hidden pr-3 text-xs text-muted-foreground tabular-nums @lg:table-cell">{new Date(doc.created_at).toLocaleDateString("de-DE")}</td>
       <td className="pr-2 text-right">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -95,15 +95,15 @@ function Row({ doc, modules, onPreview }: { doc: StudyDocument; modules: Module[
 
 export function DocumentTable({ docs, modules, onPreview }: { docs: StudyDocument[]; modules: Module[]; onPreview: (d: StudyDocument) => void }) {
   return (
-    <div className="surface overflow-hidden">
+    <div className="surface @container overflow-hidden">
       <table className="w-full table-fixed text-sm">
         <thead className="border-b text-left text-xs text-muted-foreground">
           <tr>
             <th className="py-2.5 pl-3 font-normal">Name</th>
-            <th className="hidden w-44 font-normal md:table-cell">Modul</th>
-            <th className="hidden w-36 font-normal lg:table-cell">Kategorie</th>
-            <th className="hidden w-20 font-normal sm:table-cell">Größe</th>
-            <th className="hidden w-24 font-normal sm:table-cell">Datum</th>
+            <th className="hidden w-44 font-normal @2xl:table-cell">Modul</th>
+            <th className="hidden w-36 font-normal @4xl:table-cell">Kategorie</th>
+            <th className="hidden w-20 font-normal @lg:table-cell">Größe</th>
+            <th className="hidden w-24 font-normal @lg:table-cell">Datum</th>
             <th className="w-12" />
           </tr>
         </thead>

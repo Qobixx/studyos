@@ -49,8 +49,8 @@ export default function SemesterDetailPage() {
     <Page className="max-w-6xl">
       <Link href={s.archived ? "/archiv" : "/semester"} className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" /> {s.archived ? "Archiv" : "Semesterplanung"}</Link>
       <div className="mb-6 flex flex-wrap items-start gap-3">
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
+        <div className="min-w-[min(100%,16rem)] flex-1">
+          <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl font-semibold tracking-tight">{s.name}</h1>
             {s.is_current && <Badge className="bg-primary/15 text-primary">Aktuell</Badge>}
             {s.archived && <Badge className="bg-muted text-muted-foreground">Archiviert</Badge>}
@@ -61,7 +61,7 @@ export default function SemesterDetailPage() {
       </div>
 
       <Tabs defaultValue="module">
-        <TabsList className="mb-4 flex-wrap">
+        <TabsList className="mb-4 max-w-full justify-start overflow-x-auto [scrollbar-width:none] *:flex-none">
           <TabsTrigger value="module">Module ({mods.length})</TabsTrigger>
           <TabsTrigger value="unterlagen">Unterlagen ({sDocs.length})</TabsTrigger>
           <TabsTrigger value="abgaben">Abgaben ({submissions.length})</TabsTrigger>

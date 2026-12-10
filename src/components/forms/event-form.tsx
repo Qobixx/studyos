@@ -56,8 +56,8 @@ export function EventForm({ initial }: { initial?: Partial<CalendarEvent> }) {
           </NativeSelect>
         </Field>
         <Field label="Titel" className="col-span-2"><Input required value={e.title} onChange={(x) => set({ title: x.target.value })} /></Field>
-        <Field label="Beginn"><Input type="datetime-local" required value={toLocalInput(e.start_at)} onChange={(x) => x.target.value && set({ start_at: new Date(x.target.value).toISOString() })} /></Field>
-        <Field label="Ende"><Input type="datetime-local" required value={toLocalInput(e.end_at)} onChange={(x) => x.target.value && set({ end_at: new Date(x.target.value).toISOString() })} /></Field>
+        <Field label="Beginn" className="col-span-2 sm:col-span-1"><Input type="datetime-local" required value={toLocalInput(e.start_at)} onChange={(x) => x.target.value && set({ start_at: new Date(x.target.value).toISOString() })} /></Field>
+        <Field label="Ende" className="col-span-2 sm:col-span-1"><Input type="datetime-local" required value={toLocalInput(e.end_at)} onChange={(x) => x.target.value && set({ end_at: new Date(x.target.value).toISOString() })} /></Field>
         <Field label="Raum / Ort"><Input value={e.location} onChange={(x) => set({ location: x.target.value })} /></Field>
         <Field label="Dozent"><Input value={e.lecturer} onChange={(x) => set({ lecturer: x.target.value })} /></Field>
       </div>

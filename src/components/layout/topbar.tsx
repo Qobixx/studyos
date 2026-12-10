@@ -63,7 +63,7 @@ export function Topbar({ auth, onMenu }: { auth: AuthState; onMenu: () => void }
 
   return (
     <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b bg-background/75 px-3 backdrop-blur-xl md:px-5">
-      <Button variant="ghost" size="icon" className="md:hidden" onClick={onMenu} aria-label="Menü öffnen">
+      <Button variant="ghost" size="icon" className="lg:hidden" onClick={onMenu} aria-label="Menü öffnen">
         <Menu />
       </Button>
 

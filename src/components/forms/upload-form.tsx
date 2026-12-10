@@ -50,7 +50,7 @@ export function UploadForm({ moduleId = null, lectureId = null, projectId = null
           ))}
         </ul>
       )}
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <Field label="Modul"><ModuleSelect value={module_id} onChange={(v) => { setModule(v); setLecture(null) }} modules={modules} emptyLabel="Inbox" /></Field>
         <Field label="Vorlesung">
           <NativeSelect value={lecture_id ?? ""} disabled={!module_id} onChange={(e) => setLecture(e.target.value || null)}>

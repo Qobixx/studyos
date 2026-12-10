@@ -24,7 +24,7 @@ function ExamCard({ exam, module, suggestion }: { exam: Exam; module?: Module; s
       <div className="flex items-start gap-3">
         {module && <ModuleIcon module={module} size="lg" />}
         <div className="min-w-0 flex-1">
-          <button className="truncate text-left font-medium hover:underline" onClick={() => openDialog({ kind: "exam", initial: exam })}>{exam.title}</button>
+          <button className="block text-left font-medium hover:underline" onClick={() => openDialog({ kind: "exam", initial: exam })}>{exam.title}</button>
           <p className="text-xs text-muted-foreground">
             {fmtDate(exam.date, { weekday: "short", day: "2-digit", month: "long", year: "numeric" })} · {fmtTime(exam.date)} Uhr
           </p>
@@ -33,7 +33,7 @@ function ExamCard({ exam, module, suggestion }: { exam: Exam; module?: Module; s
             {exam.room && <span className="inline-flex items-center gap-1"><MapPin className="size-3" />{exam.room}</span>}
           </div>
         </div>
-        <div className="text-right">
+        <div className="shrink-0 text-right">
           <p className={cn("text-3xl font-semibold tabular-nums", !past && days <= 7 && "text-warning")}>{past ? "–" : days}</p>
           <p className="text-xs text-muted-foreground">{past ? "vorbei" : days === 1 ? "Tag" : "Tage"}</p>
         </div>

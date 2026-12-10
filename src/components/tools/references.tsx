@@ -29,7 +29,7 @@ export function GitCheatsheet() {
           <ul className="space-y-1.5">
             {cmds.map(([cmd, what]) => (
               <li key={cmd} className="text-sm">
-                <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[12.5px]">{cmd}</code>
+                <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[12.5px] [overflow-wrap:anywhere]">{cmd}</code>
                 <span className="ml-2 text-muted-foreground">{what}</span>
               </li>
             ))}

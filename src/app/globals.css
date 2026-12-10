@@ -133,6 +133,11 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Grid items default to min-width:auto, so one long unbroken line (a truncated title, code) widens the
+     whole column past the screen on phones. Utilities like min-w-* still override this. */
+  .grid > * {
+    min-width: 0;
+  }
   button:not(:disabled), [role="button"]:not(:disabled) {
     cursor: pointer;
   }
@@ -192,3 +197,10 @@
 .prose-study img { @apply max-w-full rounded-lg border; }
 
 .dark { color-scheme: dark; }
+
+/* iOS Safari zooms the page into any form field under 16px and stays zoomed. Unlayered, so it beats text-sm. */
+@media (pointer: coarse) {
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]), textarea, select {
+    font-size: 16px;
+  }
+}

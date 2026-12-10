@@ -92,7 +92,7 @@ export default function ModuleDetailPage() {
       </div>
 
       <Tabs defaultValue="uebersicht">
-        <TabsList variant="line" className="mb-4 h-auto w-full flex-wrap justify-start border-b pb-1">
+        <TabsList variant="line" className="mb-4 w-full justify-start overflow-x-auto border-b pb-2 group-data-horizontal/tabs:h-auto [scrollbar-width:none] *:flex-none">
           {TABS.map(([k, label]) => <TabsTrigger key={k} value={k} className="text-[13px]">{label}</TabsTrigger>)}
         </TabsList>
 

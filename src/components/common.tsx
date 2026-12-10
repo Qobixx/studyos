@@ -150,7 +150,7 @@ export function Segmented<T extends string>({ value, onChange, options }: {
   value: T; onChange: (v: T) => void; options: { value: T; label: string; icon?: LucideIcon }[]
 }) {
   return (
-    <div className="inline-flex rounded-lg border bg-muted/40 p-0.5" role="tablist">
+    <div className="inline-flex max-w-full overflow-x-auto rounded-lg border bg-muted/40 p-0.5 [scrollbar-width:none]" role="tablist">
       {options.map((o) => (
         <button
           key={o.value}
@@ -158,7 +158,7 @@ export function Segmented<T extends string>({ value, onChange, options }: {
           aria-selected={value === o.value}
           onClick={() => onChange(o.value)}
           className={cn(
-            "relative flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground",
+            "relative flex shrink-0 items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground",
             value === o.value && "text-foreground",
           )}
         >

@@ -21,7 +21,7 @@ function GoalRow({ g, module }: { g: LearningGoal; module?: Module }) {
   const late = days !== null && days < 0 && !g.achieved_at
   return (
     <li className="surface flex flex-wrap items-center gap-4 p-4">
-      <div className="min-w-0 flex-1">
+      <div className="min-w-[min(100%,14rem)] flex-1">
         <p className={cn("font-medium", g.achieved_at && "text-muted-foreground")}>{g.title}</p>
         <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
           <ModuleTag module={module} />

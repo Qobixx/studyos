@@ -36,7 +36,7 @@ export function ExamForm({ initial }: { initial?: Partial<Exam> }) {
           </NativeSelect>
         </Field>
         <Field label="Titel" className="col-span-2"><Input required value={x.title} onChange={(e) => set({ title: e.target.value })} /></Field>
-        <Field label="Datum und Uhrzeit"><Input type="datetime-local" required value={toLocalInput(x.date)} onChange={(e) => e.target.value && set({ date: new Date(e.target.value).toISOString() })} /></Field>
+        <Field label="Datum und Uhrzeit" className="col-span-2 sm:col-span-1"><Input type="datetime-local" required value={toLocalInput(x.date)} onChange={(e) => e.target.value && set({ date: new Date(e.target.value).toISOString() })} /></Field>
         <Field label="Raum"><Input value={x.room} onChange={(e) => set({ room: e.target.value })} /></Field>
         <Field label={`Vorbereitungsstand: ${x.progress} %`} className="col-span-2">
           <input type="range" min={0} max={100} step={5} value={x.progress} onChange={(e) => set({ progress: Number(e.target.value) })} className="accent-[var(--primary)]" />

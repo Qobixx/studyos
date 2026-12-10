@@ -65,7 +65,7 @@ export default function ProjectDetailPage() {
       </div>
 
       <Tabs defaultValue="uebersicht">
-        <TabsList className="mb-4 flex-wrap">
+        <TabsList className="mb-4 max-w-full justify-start overflow-x-auto [scrollbar-width:none] *:flex-none">
           <TabsTrigger value="uebersicht">Übersicht</TabsTrigger>
           <TabsTrigger value="aufgaben">Aufgaben ({pTasks.filter((t) => t.status !== "erledigt").length})</TabsTrigger>
           <TabsTrigger value="doku">Dokumentation</TabsTrigger>

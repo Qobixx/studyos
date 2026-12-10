@@ -41,6 +41,7 @@ export function TaskRow({ task, module }: { task: Task; module?: Module }) {
         <span className={cn("max-w-full min-w-0 truncate text-sm", done && "text-muted-foreground line-through")}>{task.title}</span>
         <span className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
           {task.is_submission && <Badge className="bg-primary/10 text-primary">Abgabe</Badge>}
+          <ModuleTag module={module} />
           <span className="hidden text-xs whitespace-nowrap text-muted-foreground @3xl:inline">{TASK_CATEGORY[task.category]}</span>
           {own.length > 0 && <span className="text-xs text-muted-foreground tabular-nums">{own.filter((s) => s.done).length}/{own.length}</span>}
           {task.recurrence === "weekly" && <Repeat className="size-3 text-muted-foreground" aria-label="wöchentlich" />}
@@ -48,14 +49,13 @@ export function TaskRow({ task, module }: { task: Task; module?: Module }) {
       </button>
       <div className="ml-7 flex w-full shrink-0 items-center gap-3 @2xl:ml-0 @2xl:w-auto">
         {task.estimated_minutes ? <span className="hidden items-center gap-1 text-xs whitespace-nowrap text-muted-foreground @4xl:inline-flex"><Clock className="size-3" />{fmtMinutes(task.estimated_minutes)}</span> : null}
-        <span className="hidden @2xl:inline"><ModuleTag module={module} /></span>
         <Select value={task.status} onValueChange={(v) => void setTaskStatus(task, v as TaskStatus)}>
           <SelectTrigger size="sm" className="w-[8.5rem] text-xs" aria-label={`Status von ${task.title}`}><SelectValue /></SelectTrigger>
           <SelectContent>
             {Object.entries(TASK_STATUS).map(([v, l]) => <SelectItem key={v} value={v}>{l}</SelectItem>)}
           </SelectContent>
         </Select>
-        <PriorityBadge priority={task.priority} />
+        <span className="w-16"><PriorityBadge priority={task.priority} /></span>
         <span className="ml-auto w-24 text-right whitespace-nowrap @2xl:ml-0"><DueLabel task={task} /></span>
       </div>
     </div>
