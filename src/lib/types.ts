@@ -44,7 +44,11 @@ export interface Lecture extends BaseRow {
   date: string | null
   /** Web links (e.g. slides in Moodle), shown next to uploaded files. Missing on old local rows. */
   links?: { title: string; url: string }[]
+  /** Self-assessed understanding of the slides; null/missing = not rated. */
+  understanding?: LectureUnderstanding | null
 }
+
+export type LectureUnderstanding = "nicht_verstanden" | "teilweise" | "verstanden"
 
 export type TaskStatus = "offen" | "in_bearbeitung" | "erledigt"
 export type Priority = "niedrig" | "mittel" | "hoch" | "dringend"

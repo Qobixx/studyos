@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { EmptyState } from "@/components/common"
+import { UnderstandingBar, UnderstandingPicker } from "@/components/understanding"
 import { fileIcon } from "@/components/files/document-table"
 import { fmtDate } from "@/lib/dates"
 import { deleteRow, insertRow, updateRow, useTable } from "@/lib/db/store"
@@ -33,6 +34,7 @@ export function LectureList({ moduleId, onPreview }: { moduleId: string; onPrevi
 
   return (
     <div className="space-y-3">
+      {lectures.length > 0 && <UnderstandingBar lectures={lectures} compact />}
       {lectures.length === 0 && <EmptyState icon={Presentation} title="Noch keine Vorlesungen" text="Lege Vorlesungen an und ordne ihnen Folien und Übungen zu." />}
       <ol className="space-y-2">
         {lectures.map((l) => {
@@ -57,6 +59,7 @@ export function LectureList({ moduleId, onPreview }: { moduleId: string; onPrevi
                   <X className="size-4" />
                 </button>
               </div>
+              <div className="mt-2 pl-11"><UnderstandingPicker lecture={l} /></div>
               {linkFor === l.id && <LinkForm lecture={l} onDone={() => setLinkFor(null)} />}
               {(files.length > 0 || (l.links ?? []).length > 0) && (
                 <div className="mt-2 flex flex-wrap gap-1.5 pl-11">

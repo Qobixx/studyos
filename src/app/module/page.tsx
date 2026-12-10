@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { UnderstandingBar } from "@/components/understanding"
 import { useState } from "react"
 import { ArrowUpRight, GraduationCap, Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -17,6 +18,7 @@ export default function ModulesPage() {
   const { rows: modules, loading } = useTable("modules")
   const { rows: tasks } = useTable("tasks")
   const { rows: semesters } = useTable("semesters")
+  const { rows: lectures } = useTable("lectures")
   const [filter, setFilter] = useState<Filter>("aktiv")
   const shown = modules.filter((m) => (filter === "alle" ? m.status !== "archiviert" : m.status === filter))
   const ects = modules.filter((m) => m.status === "abgeschlossen").reduce((a, m) => a + m.ects, 0)
@@ -59,6 +61,7 @@ export default function ModulesPage() {
                   <Progress value={m.progress} color={m.color} />
                   <span className="text-xs tabular-nums text-muted-foreground">{m.progress}&nbsp;%</span>
                 </div>
+                <div className="mt-3"><UnderstandingBar lectures={lectures.filter((l) => l.module_id === m.id)} compact /></div>
                 <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                   <Badge className="bg-muted text-muted-foreground">{MODULE_STATUS[m.status as ModuleStatus]}</Badge>
                   <span>{m.ects} ECTS</span>
