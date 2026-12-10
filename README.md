@@ -22,6 +22,7 @@ Ohne Supabase-Zugangsdaten läuft StudyOS im **lokalen Modus**: Alle Daten liege
    - `0001_init.sql` legt alle Tabellen, Row Level Security, Trigger und den privaten Storage-Bucket `documents` an.
    - `0002_learning.sql` ergänzt Karteikarten-Typen und FSRS-Felder, Session-Notizen und die Tabelle `plan_items` (Daily Planner).
    - `0003_projects.sql` ergänzt Projektzuordnung für Aufgaben, Notizen, Dateien und Snippets, Meilenstein-Reihenfolge und Modulnoten.
+   - `0004_grants.sql` gibt angemeldeten Nutzern Zugriff auf die Tabellen (neue Supabase-Projekte vergeben das nicht mehr automatisch; ohne diese Datei kommt Fehler 42501).
 3. `.env.example` nach `.env.local` kopieren und unter *Project Settings → API* die Werte eintragen:
    ```
    NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
