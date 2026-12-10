@@ -31,6 +31,17 @@ Ohne Supabase-Zugangsdaten läuft StudyOS im **lokalen Modus**: Alle Daten liege
 
 Daten aus dem lokalen Modus werden dabei nicht automatisch übertragen. Exportiere sie vorher unter *Einstellungen → Backup*.
 
+### Online stellen (kostenlos: Vercel Hobby + Supabase Free)
+
+1. Supabase wie oben einrichten. Als Key funktioniert der „Publishable key“ (`sb_publishable_…`) oder der alte „anon“-Key – beide kommen in `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+2. Code in ein privates GitHub-Repository pushen.
+3. Auf <https://vercel.com> mit GitHub anmelden (Hobby-Plan), *Add New → Project*, Repository importieren, unter *Environment Variables* die beiden `NEXT_PUBLIC_SUPABASE_*`-Werte eintragen, *Deploy*.
+4. In Supabase unter *Authentication → URL Configuration* die Vercel-Adresse als *Site URL* eintragen (sonst führen Bestätigungsmails auf `localhost`).
+5. Nach der eigenen Registrierung unter *Authentication → Sign In / Providers* „Allow new users to sign up“ ausschalten, damit niemand sonst Konten anlegt.
+6. Lokale Daten mitnehmen: lokal *Einstellungen → Backup exportieren*, online einloggen, *Backup importieren*. Hochgeladene Dateien sind nicht im Backup und müssen neu hochgeladen werden.
+
+Free-Plan: Supabase pausiert Projekte nach 7 Tagen ohne Datenbankaktivität (Warnmail vorher, im Dashboard mit einem Klick wieder aktivierbar). Kein automatisches Backup im Free-Plan – regelmäßig selbst exportieren.
+
 ### Sicherheit
 
 - Jede Tabelle hat Row Level Security: Nutzer sehen und ändern nur eigene Zeilen (`user_id = auth.uid()`).
