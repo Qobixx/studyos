@@ -1,9 +1,8 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // StudyOS renders user data in the browser (Supabase client + RLS, or local mode), so the
+  // server-side Cache Components / instant-navigation validation does not apply here.
   turbopack: {
     rules: {
       "*.css": {
@@ -12,6 +11,6 @@ const nextConfig: NextConfig = {
       },
     },
   },
-};
+}
 
-export default nextConfig;
+export default nextConfig
