@@ -8,6 +8,7 @@ import { EmptyState, Page, PageHeader, Segmented } from "@/components/common"
 import { MonthGrid, monthDays, type CalItem } from "@/components/calendar/month-grid"
 import { WeekGrid } from "@/components/calendar/week-grid"
 import { IcsImportButton } from "@/components/calendar/ics-import"
+import { CalendarSubscribeButton } from "@/components/calendar/calendar-subscription"
 import { addDays, fmtDate, fmtTime, isoDate, parseDate, startOfDay, startOfWeek } from "@/lib/dates"
 import { useTable } from "@/lib/db/store"
 import { occurrences, type Occurrence } from "@/lib/events"
@@ -64,6 +65,7 @@ export default function CalendarPage() {
       <PageHeader title="Kalender" description="Vorlesungen, Übungen, Abgaben, Klausuren und Lernsessions"
         actions={<>
           <IcsImportButton />
+          <CalendarSubscribeButton />
           <Button onClick={() => openDialog({ kind: "event", initial: view === "tag" ? { start_at: new Date(cursor.getTime() + 10 * 3_600_000).toISOString() } : undefined })}><Plus /> Neuer Termin</Button>
         </>} />
 
