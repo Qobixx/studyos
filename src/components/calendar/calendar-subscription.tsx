@@ -72,7 +72,7 @@ export function CalendarSubscription() {
   if (!token) {
     return (
       <div className="space-y-3 text-sm">
-        <p className="text-muted-foreground">Alle offenen Aufgaben mit Fälligkeitsdatum, Abgaben und Prüfungen erscheinen automatisch in deinem Kalender (iPhone, iPad, Mac – auch Google Kalender und Outlook). Änderungen in StudyOS kommen von selbst nach, erledigte Aufgaben verschwinden.</p>
+        <p className="text-muted-foreground">Dein Stundenplan, alle Termine, offene Aufgaben mit Fälligkeitsdatum, Abgaben und Prüfungen erscheinen automatisch in deinem Kalender (iPhone, iPad, Mac – auch Google Kalender und Outlook). Änderungen in StudyOS kommen von selbst nach, erledigte Aufgaben verschwinden.</p>
         <Button onClick={() => create(false)} disabled={state === "busy"}>{state === "busy" ? <Loader2 className="animate-spin" /> : <CalendarSync />} Kalender-Link erstellen</Button>
       </div>
     )

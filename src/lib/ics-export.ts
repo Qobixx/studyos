@@ -1,5 +1,7 @@
 // iCalendar (.ics) export for the calendar subscription (/api/calendar/<token>.ics).
-// Tasks are all-day entries on their due date, exams and Abgabe/Klausur entries keep their times (UTC).
+// Tasks are all-day entries on their due date, exams keep their times (UTC). Calendar entries (timetable,
+// Abgaben, Klausuren …) are written in Europe/Berlin local time, so weekly series stay at the same hour across
+// the switch to and from summer time, exactly like the app's own calendar.
 
 export interface FeedTask {
   id: string
@@ -32,7 +34,10 @@ export interface FeedEvent {
   start_at: string
   end_at: string
   location: string
+  lecturer: string
   notes: string
+  recurrence: string
+  recurrence_until: string | null
   updated_at: string
   module: string | null
   module_code: string | null
@@ -82,7 +87,38 @@ function nextDay(ymd: string): string {
   return n.toISOString().slice(0, 10).replace(/-/g, "")
 }
 
-const prefix = (code: string | null, name: string | null) => (code || name ? `[${code || name}] ` : "")
+const TZ = "Europe/Berlin"
+const berlinParts = new Intl.DateTimeFormat("en-CA", {
+  timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
+})
+
+/** 2026-07-01T08:15:00Z → 20260701T101500 (wall-clock time in Berlin) */
+export function berlinLocal(iso: string): string {
+  const p = Object.fromEntries(berlinParts.formatToParts(new Date(iso)).map((x) => [x.type, x.value]))
+  return `${p.year}${p.month}${p.day}T${p.hour}${p.minute}${p.second}`
+}
+
+const VTIMEZONE = [
+  "BEGIN:VTIMEZONE", `TZID:${TZ}`, `X-LIC-LOCATION:${TZ}`,
+  "BEGIN:DAYLIGHT", "TZOFFSETFROM:+0100", "TZOFFSETTO:+0200", "TZNAME:CEST", "DTSTART:19700329T020000", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU", "END:DAYLIGHT",
+  "BEGIN:STANDARD", "TZOFFSETFROM:+0200", "TZOFFSETTO:+0100", "TZNAME:CET", "DTSTART:19701025T030000", "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU", "END:STANDARD",
+  "END:VTIMEZONE",
+]
+
+/** "Übungsblatt 7" + "Datenbanken" → "Übungsblatt 7 – Datenbanken" (module left out if the title already names it). */
+export function withModule(title: string, module: string | null): string {
+  if (!module || title.toLowerCase().includes(module.toLowerCase())) return title
+  return `${title} – ${module}`
+}
+
+/** Adds "Abgabe: " / "Prüfung: " unless the title already starts with such a word. */
+const label = (word: string, title: string) => (new RegExp(`^${word}`, "i").test(title) ? title : `${word}: ${title}`)
+
+export function eventTitle(ev: Pick<FeedEvent, "title" | "type" | "module">): string {
+  if (ev.type === "abgabe") return `📌 ${withModule(label("Abgabe", ev.title), ev.module)}`
+  if (ev.type === "klausur") return `🎓 ${withModule(label("Klausur", ev.title), ev.module)}`
+  return withModule(ev.title, ev.module)
+}
 
 export function buildFeed(data: FeedData, opts: { appUrl: string; name?: string }): string {
   const lines: string[] = [
@@ -92,15 +128,16 @@ export function buildFeed(data: FeedData, opts: { appUrl: string; name?: string 
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     `X-WR-CALNAME:${escapeText(opts.name ?? "StudyOS")}`,
-    "X-WR-CALDESC:Abgaben\\, Aufgaben und Prüfungen aus StudyOS",
-    "X-WR-TIMEZONE:Europe/Berlin",
+    "X-WR-CALDESC:Stundenplan\\, Abgaben\\, Aufgaben und Prüfungen aus StudyOS",
+    `X-WR-TIMEZONE:${TZ}`,
     "REFRESH-INTERVAL;VALUE=DURATION:PT1H",
     "X-PUBLISHED-TTL:PT1H",
+    ...VTIMEZONE,
   ]
   const event = (props: string[]) => lines.push("BEGIN:VEVENT", ...props, "END:VEVENT")
 
   for (const t of data.tasks) {
-    const label = t.is_submission ? "Abgabe: " : ""
+    const title = withModule(t.is_submission ? label("Abgabe", t.title) : t.title, t.module)
     const details = [
       t.module ? `Modul: ${t.module}` : "",
       `Priorität: ${PRIORITY[t.priority] ?? t.priority}`,
@@ -112,7 +149,7 @@ export function buildFeed(data: FeedData, opts: { appUrl: string; name?: string 
       `LAST-MODIFIED:${utcStamp(t.updated_at)}`,
       `DTSTART;VALUE=DATE:${dateValue(t.due_date)}`,
       `DTEND;VALUE=DATE:${nextDay(t.due_date)}`,
-      `SUMMARY:${escapeText(`${prefix(t.module_code, t.module)}${label}${t.title}`)}`,
+      `SUMMARY:${escapeText(`${t.is_submission ? "📌" : "📝"} ${title}`)}`,
       `DESCRIPTION:${escapeText(details)}`,
       `URL:${opts.appUrl}/aufgaben`,
       "TRANSP:TRANSPARENT",
@@ -130,7 +167,7 @@ export function buildFeed(data: FeedData, opts: { appUrl: string; name?: string 
       `LAST-MODIFIED:${utcStamp(e.updated_at)}`,
       `DTSTART:${utcStamp(e.date)}`,
       `DTEND:${utcStamp(end)}`,
-      `SUMMARY:${escapeText(`${prefix(e.module_code, e.module)}Prüfung: ${e.title}`)}`,
+      `SUMMARY:${escapeText(`🎓 ${withModule(label("Prüfung", e.title), e.module)}`)}`,
       ...(e.room ? [`LOCATION:${escapeText(e.room)}`] : []),
       `DESCRIPTION:${escapeText([e.module ? `Modul: ${e.module}` : "", e.topics.trim() ? `Themen:\n${e.topics.trim()}` : ""].filter(Boolean).join("\n"))}`,
       `URL:${opts.appUrl}/pruefungen`,
@@ -140,16 +177,23 @@ export function buildFeed(data: FeedData, opts: { appUrl: string; name?: string 
   }
 
   for (const ev of data.events) {
+    const details = [
+      ev.module ? `Modul: ${ev.module}` : "",
+      ev.lecturer?.trim() ? `Dozent: ${ev.lecturer.trim()}` : "",
+      ev.notes.trim(),
+    ].filter(Boolean).join("\n")
     event([
       `UID:event-${ev.id}@studyos`,
       `DTSTAMP:${utcStamp(ev.updated_at)}`,
       `LAST-MODIFIED:${utcStamp(ev.updated_at)}`,
-      `DTSTART:${utcStamp(ev.start_at)}`,
-      `DTEND:${utcStamp(ev.end_at)}`,
-      `SUMMARY:${escapeText(`${prefix(ev.module_code, ev.module)}${ev.type === "klausur" ? "Klausur" : "Abgabe"}: ${ev.title}`)}`,
+      `DTSTART;TZID=${TZ}:${berlinLocal(ev.start_at)}`,
+      `DTEND;TZID=${TZ}:${berlinLocal(ev.end_at)}`,
+      // UNTIL 21:59:59 UTC = end of that day in Berlin (summer time), never before the last occurrence.
+      ...(ev.recurrence === "weekly" ? [`RRULE:FREQ=WEEKLY${ev.recurrence_until ? `;UNTIL=${dateValue(ev.recurrence_until)}T215959Z` : ""}`] : []),
+      `SUMMARY:${escapeText(eventTitle(ev))}`,
       ...(ev.location ? [`LOCATION:${escapeText(ev.location)}`] : []),
-      ...(ev.notes.trim() ? [`DESCRIPTION:${escapeText(ev.notes.trim())}`] : []),
-      `URL:${opts.appUrl}/kalender`,
+      ...(details ? [`DESCRIPTION:${escapeText(details)}`] : []),
+      `URL:${opts.appUrl}/${ev.recurrence === "weekly" ? "stundenplan" : "kalender"}`,
       "CATEGORIES:StudyOS",
     ])
   }
