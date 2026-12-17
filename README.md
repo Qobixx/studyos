@@ -25,6 +25,7 @@ Ohne Supabase-Zugangsdaten läuft StudyOS im **lokalen Modus**: Alle Daten liege
    - `0004_grants.sql` gibt angemeldeten Nutzern Zugriff auf die Tabellen (neue Supabase-Projekte vergeben das nicht mehr automatisch; ohne diese Datei kommt Fehler 42501).
    - `0005_lecture_links_status.sql` entfernt den Aufgabenstatus „Wartet“ (bestehende Aufgaben werden „In Bearbeitung“) und ergänzt Links bei Vorlesungen.
    - `0006_lecture_understanding.sql` speichert das Verständnis je Vorlesung (Noch unklar / Teilweise verstanden / Sitzt).
+   - `0007_calendar_feed.sql` ergänzt das Kalender-Abo (geheimer Link je Nutzer und die Funktion `calendar_feed()`).
 3. `.env.example` nach `.env.local` kopieren und unter *Project Settings → API* die Werte eintragen:
    ```
    NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
@@ -63,6 +64,7 @@ Free-Plan: Supabase pausiert Projekte nach 7 Tagen ohne Datenbankaktivität (War
 | Module | Anlegen, bearbeiten, archivieren, löschen; Detailseite mit 10 Tabs |
 | Aufgaben | Liste, Kanban mit Drag-and-drop, Kalender, nach Modul, nach Priorität; Teilaufgaben, wöchentliche Wiederholung, Abgaben, Archiv, Filter |
 | Kalender | Tag, Woche, Monat, Semester; Abgaben und Prüfungen eingeblendet; Farben pro Modul |
+| Kalender-Abo | Geheimer `webcal://`-Link (*Einstellungen → Kalender-Abo* oder *Kalender → Apple Kalender*): offene Aufgaben mit Datum (ganztägig, Erinnerung am Vortag 9 Uhr), Abgaben und Prüfungen erscheinen automatisch in Apple Kalender, Google Kalender oder Outlook; erledigte Aufgaben verschwinden. Link jederzeit neu erzeugbar. Nur mit Supabase |
 | Stundenplan | Wöchentliche Veranstaltungen mit Raum, Dozent, Zeitraum |
 | Dateien | Upload (auch Drag-and-drop), Inbox, Zuordnung zu Modul/Vorlesung/Kategorie, Vorschau (PDF, Bilder, Text, Markdown), Download, Umbenennen, Verschieben, Favoriten, Suche, Sortierung |
 | Knowledge Base | Wissensseiten pro Modul als Themenbaum (Unterseiten), Arten (Definition, Zusammenfassung, Formel, Code …), Wissensstatus (nicht gelernt … prüfungssicher), interne Links `[[Titel]]` bzw. `[[Titel\|Text]]` mit Auswahl beim Tippen von `[[`, Backlinks, Umbenennen passt Links an, fehlende Seiten per Klick anlegen, interaktiver Wissensgraph (ziehen, zoomen, filtern), Volltextsuche, Bilder und Dateianhänge, Export `.md`; Themenübersicht je Modul |
@@ -90,6 +92,8 @@ Free-Plan: Supabase pausiert Projekte nach 7 Tagen ohne Datenbankaktivität (War
 Der KI-Assistent ist in der Sidebar als „optional“ markiert und **funktioniert nicht**, solange kein API-Key hinterlegt ist. Ein Anthropic-API-Key wird separat vom Claude-Abo abgerechnet. Vorbereitet sind die pgvector-Tabelle `document_chunks` und die Funktion `match_chunks()` im Schema (für RAG über eigene Unterlagen). Für den Einbau braucht es eine serverseitige Route mit einem Key ohne `NEXT_PUBLIC_`-Präfix.
 
 ## Bekannte Grenzen
+
+- Kalender-Abo: Der Kalender holt Änderungen selbst ab (Apple: je nach Einstellung alle 5 Minuten bis wöchentlich, auf dem iPhone oft nur alle paar Stunden). Termine lassen sich dort nur lesen, nicht bearbeiten.
 
 - ICS-Import: Zeiten mit `TZID` werden als lokale Zeit gelesen; nur wöchentliche Serien werden übernommen (andere Regeln nur als erster Termin), `EXDATE` wird ignoriert.
 - Backup-Import ergänzt nur. Hochgeladene Dateien sind nicht im Backup; Dateieinträge ohne gespeicherten Inhalt werden übersprungen.
