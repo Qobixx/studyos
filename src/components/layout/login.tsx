@@ -27,7 +27,7 @@ export function LoginScreen() {
   }
 
   return (
-    <div className="page-glow flex min-h-dvh items-center justify-center p-4">
+    <div className="page-glow flex min-h-dvh items-center justify-center p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]">
       <form onSubmit={submit} className="surface w-full max-w-sm space-y-4 p-7">
         <div className="mb-2 flex items-center gap-2.5">
           <div className="flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-violet-500 font-bold text-white">S</div>
