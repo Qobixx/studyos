@@ -102,7 +102,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <TooltipProvider delayDuration={300}>
-      <div className="flex h-dvh overflow-hidden">
+      <div className="safe-area flex h-dvh overflow-hidden">
         <div className="hidden lg:block">
           <Sidebar collapsed={collapsed} onToggle={toggle} />
         </div>
@@ -110,7 +110,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           {mobileOpen && (
             <>
               <motion.div className="fixed inset-0 z-40 bg-black/50 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setMobileOpen(false)} />
-              <motion.div className="fixed inset-y-0 left-0 z-50 lg:hidden" initial={{ x: -260 }} animate={{ x: 0 }} exit={{ x: -260 }} transition={{ duration: 0.2, ease: "easeOut" }}>
+              <motion.div className="fixed inset-y-0 left-0 z-50 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] lg:hidden" initial={{ x: -260 }} animate={{ x: 0 }} exit={{ x: -260 }} transition={{ duration: 0.2, ease: "easeOut" }}>
                 <Sidebar collapsed={false} onNavigate={() => setMobileOpen(false)} />
               </motion.div>
             </>
