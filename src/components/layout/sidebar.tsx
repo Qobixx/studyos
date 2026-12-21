@@ -24,9 +24,8 @@ export function Sidebar({ collapsed, onToggle, onNavigate }: { collapsed: boolea
       )}
     >
       <div className={cn("flex h-14 items-center gap-2.5 px-4", collapsed && "justify-center px-0")}>
-        <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-violet-500 text-[13px] font-bold text-white shadow-[0_0_20px_-4px] shadow-indigo-500/60">
-          S
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element -- tiny static logo, same file as the app icon */}
+        <img src="/icons/icon-64.png" alt="" width={28} height={28} className="size-7 shrink-0 rounded-lg shadow-[0_0_20px_-4px] shadow-violet-500/60" />
         {!collapsed && <span className="text-[15px] font-semibold tracking-tight text-foreground">StudyOS</span>}
       </div>
 

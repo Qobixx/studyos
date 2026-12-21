@@ -30,7 +30,8 @@ export function LoginScreen() {
     <div className="page-glow flex min-h-dvh items-center justify-center p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]">
       <form onSubmit={submit} className="surface w-full max-w-sm space-y-4 p-7">
         <div className="mb-2 flex items-center gap-2.5">
-          <div className="flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-violet-500 font-bold text-white">S</div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- tiny static logo, same file as the app icon */}
+          <img src="/icons/icon-64.png" alt="" width={32} height={32} className="size-8 rounded-lg" />
           <div>
             <h1 className="font-semibold">StudyOS</h1>
             <p className="text-xs text-muted-foreground">{mode === "login" ? "Melde dich an" : "Konto erstellen"}</p>
