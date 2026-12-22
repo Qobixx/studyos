@@ -13,6 +13,7 @@ import { fmtDate } from "@/lib/dates"
 import { deleteRow, insertRow, updateRow, useTable } from "@/lib/db/store"
 import { openDialog } from "@/lib/ui"
 import { parseLink } from "@/lib/links"
+import { moduleLectureFiles } from "@/lib/understanding"
 import type { Lecture, StudyDocument } from "@/lib/types"
 
 /** Lectures of one module with their files (Vorlesung 01 → Folien.pdf, Übung.pdf …). */
@@ -44,7 +45,7 @@ export function LectureList({ moduleId, onPreview }: { moduleId: string; onPrevi
 
   return (
     <div className="space-y-3">
-      {lectures.length > 0 && <UnderstandingBar lectures={lectures} compact />}
+      {lectures.length > 0 && <UnderstandingBar files={moduleLectureFiles(docs, moduleId)} label="Verständnis im Modul" compact />}
       {lectures.length === 0 && <EmptyState icon={Presentation} title="Noch keine Vorlesungen" text="Lege Vorlesungen an und ordne ihnen Folien und Übungen zu." />}
       <ol className="space-y-2">
         {lectures.map((l) => {
@@ -76,9 +77,13 @@ export function LectureList({ moduleId, onPreview }: { moduleId: string; onPrevi
                   <X className="size-4" />
                 </button>
               </div>
-              <div className="mt-2 pl-11"><UnderstandingPicker lecture={l} /></div>
+              <div className="mt-2 pl-11">
+                {files.length > 0
+                  ? <UnderstandingBar files={files} label="Verständnis der Vorlesung" compact />
+                  : <p className="text-xs text-muted-foreground">Füge eine Datei hinzu, um dein Verständnis zu bewerten.</p>}
+              </div>
               {linkFor === l.id && <LinkForm lecture={l} onDone={() => setLinkFor(null)} />}
-              {(files.length > 0 || (l.links ?? []).length > 0) && (
+              {(l.links ?? []).length > 0 && (
                 <div className="mt-2 flex flex-wrap gap-1.5 pl-11">
                   {(l.links ?? []).map((k, i) => (
                     <span key={i} className="group/link inline-flex max-w-60 items-center gap-1.5 rounded-md border bg-card px-2 py-1 text-xs hover:border-foreground/20">
@@ -87,15 +92,22 @@ export function LectureList({ moduleId, onPreview }: { moduleId: string; onPrevi
                       <button onClick={() => void updateRow("lectures", l.id, { links: (l.links ?? []).filter((_, j) => j !== i) })} className="text-muted-foreground hover:text-destructive" aria-label={`Link ${k.title} entfernen`}><X className="size-3" /></button>
                     </span>
                   ))}
+                </div>
+              )}
+              {files.length > 0 && (
+                <ul className="mt-2 space-y-1.5 pl-11">
                   {files.map((d) => {
                     const { Icon, color } = fileIcon(d.name)
                     return (
-                      <button key={d.id} onClick={() => onPreview(d)} className="inline-flex max-w-60 items-center gap-1.5 rounded-md border bg-card px-2 py-1 text-xs hover:border-foreground/20">
-                        <Icon className="size-3.5 shrink-0" style={{ color }} /> <span className="truncate">{d.name}</span>
-                      </button>
+                      <li key={d.id} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-md border bg-card px-2 py-1.5">
+                        <button onClick={() => onPreview(d)} className="flex min-w-32 flex-1 items-center gap-1.5 text-left text-xs hover:underline" title={d.name}>
+                          <Icon className="size-3.5 shrink-0" style={{ color }} /> <span className="truncate">{d.name}</span>
+                        </button>
+                        <UnderstandingPicker doc={d} />
+                      </li>
                     )
                   })}
-                </div>
+                </ul>
               )}
             </li>
           )

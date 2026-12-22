@@ -27,6 +27,7 @@ Ohne Supabase-Zugangsdaten läuft StudyOS im **lokalen Modus**: Alle Daten liege
    - `0006_lecture_understanding.sql` speichert das Verständnis je Vorlesung (Noch unklar / Teilweise verstanden / Sitzt).
    - `0007_calendar_feed.sql` ergänzt das Kalender-Abo (geheimer Link je Nutzer und die Funktion `calendar_feed()`).
    - `0008_calendar_feed_timetable.sql` nimmt Stundenplan und alle Kalendertermine ins Abo auf.
+   - `0009_document_understanding.sql` speichert das Verständnis je Datei und übernimmt die bisherigen Vorlesungsbewertungen auf deren Dateien.
 3. `.env.example` nach `.env.local` kopieren und unter *Project Settings → API* die Werte eintragen:
    ```
    NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co

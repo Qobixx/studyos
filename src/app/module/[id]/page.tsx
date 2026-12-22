@@ -12,6 +12,7 @@ import { DocumentTable } from "@/components/files/document-table"
 import { PageTree, StatusBar } from "@/components/knowledge/page-tree"
 import { LectureList } from "@/components/lectures"
 import { UnderstandingBar } from "@/components/understanding"
+import { moduleLectureFiles } from "@/lib/understanding"
 import { Markdown } from "@/components/markdown"
 import { TaskList, sortTasks } from "@/components/tasks/task-list"
 import { daysUntil, fmtDate, fmtTime } from "@/lib/dates"
@@ -36,7 +37,6 @@ export default function ModuleDetailPage() {
   const { rows: exams } = useTable("exams")
   const { rows: sessions } = useTable("study_sessions")
   const { rows: pages } = useTable("knowledge_pages")
-  const { rows: lectures } = useTable("lectures")
   const router = useRouter()
   const [preview, setPreview] = useState<StudyDocument | null>(null)
   const m = modules.find((x) => x.id === id)
@@ -44,7 +44,6 @@ export default function ModuleDetailPage() {
   if (loading) return <Page><Skeleton className="h-40" /></Page>
   if (!m) return <Page><EmptyState icon={BookMarked} title="Modul nicht gefunden" action={<Link href="/module" className="text-sm text-primary">Zu den Modulen</Link>} /></Page>
 
-  const modLectures = lectures.filter((l) => l.module_id === m.id)
   const modTasks = sortTasks(tasks.filter((t) => t.module_id === m.id && !t.archived))
   const open = modTasks.filter((t) => t.status !== "erledigt")
   const modDocs = docs.filter((d) => d.module_id === m.id)
@@ -120,7 +119,7 @@ export default function ModuleDetailPage() {
               <ul className="-mx-2">{modNotes.slice(0, 5).map((n) => <li key={n.id}><Link href={`/notizen?note=${n.id}`} className="block truncate rounded-lg px-2 py-1.5 text-sm hover:bg-muted/40">{n.title}</Link></li>)}</ul>
             ) : <p className="text-sm text-muted-foreground">Noch keine Notizen.</p>}
           </Card>
-          <Card title="Verständnis" icon={Lightbulb}><UnderstandingBar lectures={modLectures} /></Card>
+          <Card title="Verständnis" icon={Lightbulb}><UnderstandingBar files={moduleLectureFiles(docs, m.id)} /></Card>
           <Card title="Vorlesungen" icon={Library}><LectureList moduleId={m.id} onPreview={setPreview} /></Card>
         </TabsContent>
 
