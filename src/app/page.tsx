@@ -27,7 +27,6 @@ export default function Dashboard() {
   const { rows: tasks } = useTable("tasks")
   const { rows: subtasks } = useTable("subtasks")
   const { rows: exams } = useTable("exams")
-  const { rows: lectures } = useTable("lectures")
   const { rows: events } = useTable("events")
   const { rows: sessions } = useTable("study_sessions")
   const { rows: notes } = useTable("notes")
@@ -116,7 +115,7 @@ export default function Dashboard() {
         <div className="space-y-4">
           <TodaysFocus ranked={d.ranked} suggestions={d.suggestions} overdue={d.overdue} nextSession={d.nextSession} modules={modules.rows} />
           <UpcomingDeadlines items={d.deadlines} />
-          <ModuleCards modules={active} tasks={tasks} exams={exams} lectures={lectures} />
+          <ModuleCards modules={active} tasks={tasks} exams={exams} docs={docs} />
         </div>
         <div className="space-y-4">
           <NextExamCard exam={nextExam} module={modules.rows.find((m) => m.id === nextExam?.module_id)} />
